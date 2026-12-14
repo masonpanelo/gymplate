@@ -45,9 +45,9 @@ export function FoodPicker({ open, date, meal, onClose, onAdded }: { open: boole
     })();
   }, [open, db]);
 
-  // Debounced search (350 ms) so we don't call the APIs on every keystroke.
+  // Debounced search (600 ms, 3+ letters) so we don't call the APIs on every keystroke.
   useEffect(() => {
-    if (tab !== "search" || q.trim().length < 2) {
+    if (tab !== "search" || q.trim().length < 3) {
       setResults([]);
       setSearchErr(null);
       return;
@@ -60,13 +60,13 @@ export function FoodPicker({ open, date, meal, onClose, onAdded }: { open: boole
         const res = await fetch(`/api/foods?q=${encodeURIComponent(q.trim())}`, { signal: ctrl.signal });
         const data = (await res.json()) as { results: FoodItem[]; errors: string[] };
         setResults(data.results);
-        if (!data.results.length && data.errors.length) setSearchErr(`Food search is unavailable right now (${data.errors.join("; ")}). Try Quick add.`);
+        if (!data.results.length && data.errors.length) setSearchErr(`Food search couldn't get results. ${data.errors.join(". ")}. Try again in a minute, or use Recent, My foods or Quick add.`);
       } catch (e) {
         if ((e as Error).name !== "AbortError") setSearchErr("Couldn't reach food search. Check your connection or use Quick add.");
       } finally {
         setSearching(false);
       }
-    }, 350);
+    }, 600);
     return () => {
       clearTimeout(t);
       ctrl.abort();
@@ -130,7 +130,7 @@ export function FoodPicker({ open, date, meal, onClose, onAdded }: { open: boole
               <p className="text-xs text-muted-foreground">Results from USDA FoodData Central and Open Food Facts.</p>
               {searching ? <Spinner label="Searching" /> : null}
               <ErrorText>{searchErr}</ErrorText>
-              {!searching && q.trim().length >= 2 && !results.length && !searchErr ? <p className="py-4 text-center text-sm text-muted-foreground">No matches. Try a simpler term, or create a custom food.</p> : null}
+              {!searching && q.trim().length >= 3 && !results.length && !searchErr ? <p className="py-4 text-center text-sm text-muted-foreground">No matches. Try a simpler term, or create a custom food.</p> : null}
               <FoodList foods={results} onPick={setPicked} />
             </>
           ) : null}
