@@ -4,6 +4,9 @@
 
 MIS325 project by Mason Panelo.
 
+**▶ Live app: https://gymplate-mu.vercel.app/**
+Test account: `grader@gymplate.app` / `123456` (8 weeks of sample data loaded)
+
 ## Features
 
 | | Feature | Where |
