@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import { GoalForm, type GoalValues } from "@/components/GoalForm";
 import { Spinner } from "@/components/ui";
+import { Footer } from "@/components/Footer";
 import { computeTargets } from "@/lib/calc";
 import { today } from "@/lib/dates";
 import { DEFAULT_SUPPLEMENTS } from "@/lib/defaults";
@@ -54,6 +55,7 @@ export default function Onboarding() {
         initial={{ name: "", sex: "male", age: 0, heightIn: 70, weightLb: 0, activity: "moderate", trainingDays: 4, phase: "bulk", targetRate: 0.5 }}
         onSubmit={save}
       />
+      <Footer />
     </main>
   );
 }

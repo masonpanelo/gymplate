@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Dumbbell } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { Button, ErrorText, Field, Segmented } from "@/components/ui";
+import { Footer } from "@/components/Footer";
 
 export default function LoginPage() {
   const { db, user, refresh, ready } = useApp();
@@ -96,6 +97,7 @@ export default function LoginPage() {
       {db.mode === "demo" ? (
         <p className="mt-6 text-center text-sm text-muted-foreground">Demo mode: accounts and data are stored in this browser only.</p>
       ) : null}
+      <Footer />
     </main>
   );
 }

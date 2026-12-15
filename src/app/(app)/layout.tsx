@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import { BottomNav } from "@/components/BottomNav";
 import { Spinner } from "@/components/ui";
+import { Footer } from "@/components/Footer";
 
 /** Signed-in area: sends visitors to log in, and new users to onboarding until they have a profile. */
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -25,6 +26,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <p className="bg-muted px-4 py-1 text-center text-xs text-muted-foreground">Demo mode: data is saved in this browser only.</p>
       ) : null}
       <main>{children}</main>
+      <Footer />
       <BottomNav />
     </div>
   );
